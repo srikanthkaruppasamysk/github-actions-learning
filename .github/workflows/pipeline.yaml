@@ -1,0 +1,21 @@
+name: CI Pipeline
+
+on: 
+  push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: install
+        run: echo "Installing"
+      
+      - name: build
+        run: echo "Building"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: test
+        run: echo "unit testing while running build"
+  
