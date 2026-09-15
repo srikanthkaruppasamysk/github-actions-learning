@@ -1,12 +1,12 @@
-name: My first Workflow
+name: My First Workflow
 
 on:
-	push:
+  push:
 
 jobs:
-	hello:
-		runs-on: ubuntu-latest
-		
-		steps:
-			- name: say hello
-			  run: echo "Hello Srikanth"
+  hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Say Hello
+        run: echo "Hello Srikanth!"
