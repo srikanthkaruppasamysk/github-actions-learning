@@ -1,0 +1,17 @@
+name: CI CD Pipeline
+on:
+  push:
+
+jobs:
+  checkSystem:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check system
+        run: uname -a
+
+      - name: check directory
+        run: pwd
+
+      - name: print message
+        run: echo "task done"
+
