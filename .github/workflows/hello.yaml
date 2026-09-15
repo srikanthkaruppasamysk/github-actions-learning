@@ -10,3 +10,4 @@ jobs:
     steps:
       - name: Say Hello
         run: echo "Hello Srikanth!"
+				run: echo "learning github actions"
