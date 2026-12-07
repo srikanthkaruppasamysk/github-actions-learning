@@ -11,6 +11,8 @@ env:
 jobs:
   hello:
     runs-on: ubuntu-latest
+    outputs:
+      sha_short: ${{ steps.vars.outputs.sha_short }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -41,5 +43,19 @@ jobs:
           if [ -z "$MY_SECRET" ]; then
             echo "Secret is missing"
           else
-            echo "Secret found, value is: $MY_SECRET"
+            echo "Secret found"
           fi
+
+      - name: Create short SHA
+        id: vars
+        run: echo "sha_short=${GITHUB_SHA::7}" >> $GITHUB_OUTPUT
+
+  second:
+    needs: hello
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run after hello
+        run: echo "I run only after hello succeeds"
+
+      - name: Use the output
+        run: echo "Short SHA from hello is ${{ needs.hello.outputs.sha_short }}"
