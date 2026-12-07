@@ -1,21 +1,35 @@
-name: CI Pipeline
+name: Learn Actions
 
-on: 
-  push
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  APP_NAME: my-app
 
 jobs:
-  build:
+  hello:
     runs-on: ubuntu-latest
     steps:
-      - name: install
-        run: echo "Installing"
-      
-      - name: build
-        run: echo "Building"
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: test
-        run: echo "unit testing while running build"
-  
+      - name: List files
+        run: ls -la
+
+      - name: Say hello
+        run: echo "Hello from GitHub Actions"
+
+      - name: Print app name
+        run: |
+          echo "Shell style: $APP_NAME"
+          echo "Expression style: ${{ env.APP_NAME }}"
+
+      - name: Print GitHub info
+        run: |
+          echo "Commit: ${{ github.sha }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Actor: ${{ github.actor }}"
+          echo "Event: ${{ github.event_name }}"
+          echo "Repo: ${{ github.repository }}"
