@@ -33,3 +33,13 @@ jobs:
           echo "Actor: ${{ github.actor }}"
           echo "Event: ${{ github.event_name }}"
           echo "Repo: ${{ github.repository }}"
+
+      - name: Check secret
+        env:
+          MY_SECRET: ${{ secrets.MY_SECRET }}
+        run: |
+          if [ -z "$MY_SECRET" ]; then
+            echo "Secret is missing"
+          else
+            echo "Secret found, value is: $MY_SECRET"
+          fi
