@@ -59,3 +59,15 @@ jobs:
 
       - name: Use the output
         run: echo "Short SHA from hello is ${{ needs.hello.outputs.sha_short }}"
+
+      - name: Only on main branch
+        if: github.ref == 'refs/heads/main'
+        run: echo "This is the main branch"
+
+      - name: Only on manual run
+        if: github.event_name == 'workflow_dispatch'
+        run: echo "You clicked Run workflow"
+
+      - name: Always runs, even if a step failed
+        if: always()
+        run: echo "Cleanup or notification goes here"
