@@ -8,6 +8,9 @@ on:
 env:
   APP_NAME: my-app
 
+permissions:
+  contents: read
+
 jobs:
   hello:
     runs-on: ubuntu-latest
@@ -71,3 +74,13 @@ jobs:
       - name: Always runs, even if a step failed
         if: always()
         run: echo "Cleanup or notification goes here"
+
+  matrix_demo:
+    needs: hello
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        version: [1, 2, 3]
+    steps:
+      - name: Test version ${{ matrix.version }}
+        run: echo "Testing version ${{ matrix.version }}"
