@@ -84,3 +84,11 @@ jobs:
     steps:
       - name: Test version ${{ matrix.version }}
         run: echo "Testing version ${{ matrix.version }}"
+
+  deploy:
+    needs: [second, matrix_demo]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Deploy
+        run: echo "Deploying ${{ needs.hello.outputs.sha_short }} to production"
